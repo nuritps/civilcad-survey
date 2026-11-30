@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/sd-mark.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap">
+<title>שאלון שביעות רצון לקוחות CivilCAD</title>
+<style>
+:root{--sd-orange:#E8621A;--blue:#0375D8;--blue-dark:#025aa8;--ink:#2A2A28;--muted:#6E6E69;--bg:#F7F6F3;--card:#fff;--line:#D5D4CE;--err:#C0392B;--r-md:6px;--r-lg:10px;--shadow-sm:0 1px 2px rgba(42,42,40,.06);--focus:0 0 0 3px rgba(232,98,26,.30);--snap:80ms;--tr:200ms;--font:"DM Sans",Arial,"Helvetica Neue",Helvetica,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:8px 12px 40px}
+header.top{background:#fff;border-bottom:3px solid var(--sd-orange);padding:12px}
+header.top .in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header.top img{height:44px;width:auto;display:block}
+header.top .tt{padding-inline-start:16px;border-inline-start:1px solid var(--line)}
+header.top h1{margin:0;font-size:24px;color:var(--ink)}
+header.top p{margin:0;font-size:16px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:12px 16px;margin:8px 0}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--blue)}
+.card p{margin:4px 0}
+.card ul{margin:4px 0;padding-inline-start:20px}
+.part{margin:16px 0 4px;font-size:20px;font-weight:bold;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:10px 16px;margin:8px 0}
+.q.err{border-color:var(--err)}
+.q .t{font-weight:bold;margin-bottom:6px}
+.q .t .n{color:var(--blue);margin-inline-end:4px}
+.q .hint{font-weight:normal;color:var(--muted);font-size:14px}
+.q .intro{color:var(--muted);font-size:15px;margin:0 0 6px}
+.opt{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+.opt input[type=radio],.opt input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue);flex:none}
+.opt input[type=text]{flex:1;min-width:0}
+input[type=text],textarea{font:inherit;border:1px solid var(--line);border-radius:var(--r-md);padding:6px 8px;background:#fff;color:var(--ink);width:100%}
+input[type=text]:focus,textarea:focus{outline:0;border-color:var(--sd-orange);box-shadow:var(--focus)}
+.opt input:focus-visible{outline:0;box-shadow:var(--focus)}
+textarea{min-height:76px;resize:vertical}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{position:relative}
+.pill.extra{margin-inline-start:14px}
+.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pill span{display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;font-size:15px;white-space:nowrap}
+.pill input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:bold}
+.pill input:focus-visible+span{box-shadow:var(--focus)}
+.pill span{transition:background var(--snap) ease-out,border-color var(--snap) ease-out}
+.legend{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin:2px 0 4px}
+.row{padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row.hasleg{padding-bottom:28px}
+.cap{position:absolute;top:100%;inset-inline-start:0;margin-top:2px;font-style:normal;font-size:14px;color:var(--muted);white-space:nowrap}
+.row .lbl{margin-bottom:4px}
+.sub{margin:8px 0 2px;font-size:15px}
+.cnt{display:grid;gap:8px}
+.cnt label{font-size:15px;display:block;margin-bottom:2px}
+.contact-note{color:var(--muted);font-size:14px}
+button.send{background:var(--blue);color:#fff;border:0;border-radius:var(--r-md);transition:background var(--tr) ease-out;font:inherit;font-weight:bold;font-size:18px;padding:10px 28px;cursor:pointer}
+button.send:hover{background:var(--blue-dark)}
+button.send:focus-visible{outline:0;box-shadow:var(--focus)}
+footer.ft{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--muted);font-size:14px;margin-top:16px}
+footer.ft img{height:24px;width:auto}
+button.send:disabled{opacity:.6;cursor:default}
+.msg{margin:8px 0;padding:8px 12px;border-radius:8px;font-size:15px}
+.msg.bad{background:#fdecea;color:var(--err);border:1px solid var(--err)}
+.thanks{text-align:center;padding:40px 16px}
+.thanks h2{color:var(--blue);font-size:26px;margin:0 0 6px}
+.hp{position:absolute;opacity:0;width:0;height:0;overflow:hidden;pointer-events:none}
+@media(max-width:560px){header.top h1{font-size:20px}header.top img{height:36px}header.top .tt{padding-inline-start:12px}.pill span{min-width:40px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="assets/sivan-design-logo.png" alt="Sivan Design"><div class="tt"><h1>שאלון שביעות רצון לקוחות</h1><p>CivilCAD 11 | סיון תכנון</p></div></div></header>
+<div class="wrap" id="app">
+<div class="card">
+<h2>מטרת השאלון</h2>
+<p>סיון תכנון מפתחת את CivilCAD כבר למעלה מ-25 שנה, והתוכנה נמצאת בשימוש למעלה מ-5,000 משתמשים במשרדי מדידה, תכנון כבישים, תשתיות ומים, וחברות ביצוע. אנחנו רוצים לשמוע מכם, המשתמשים, איך התוכנה, התמיכה והשירות עובדים בפועל, ומה חסר כדי שתוכלו לעבוד טוב יותר.</p>
+<p>השאלון נועד לשלושה דברים:</p>
+<ul>
+<li>למדוד את שביעות הרצון שלכם מהתוכנה, מהתמיכה ומהשירות, ולזהות מגמות לאורך זמן</li>
+<li>לקבוע סדרי עדיפויות בפיתוח: אילו יכולות לשפר, אילו להוסיף, ואילו תחומים להרחיב</li>
+<li>להבין איך דרישות ה-BIM בישראל משפיעות על העבודה שלכם ועל הצרכים שלכם מהתוכנה</li>
+</ul>
+<h2 style="margin-top:10px">איך נשתמש במידע</h2>
+<ul>
+<li>התשובות ישמשו את צוותי הפיתוח, התמיכה והמוצר של סיון תכנון לתכנון הגרסאות הבאות ולשיפור השירות</li>
+<li>התוצאות ינותחו באופן מסכם</li>
+<li>מילוי פרטים אישיים בסוף השאלון הוא רשות</li>
+<li>השאלון אינו משמש למטרות שיווקיות ואינו מועבר לצד שלישי</li>
+</ul>
+<p><b>זמן מילוי משוער: כ-10 דקות.</b> אין תשובות נכונות או לא נכונות. תודה שאתם משקיעים מזמנכם.</p>
+</div>
+<form id="f" novalidate></form>
+<footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"><span>סיון תכנון | Sivan Design</span></footer>
+</div>
+
+<script>
+// Paste the Web App URL from Google Apps Script here (see README.md)
+const ENDPOINT = "";
+
+const SAT5 = ["1","2","3","4","5"];
+const AGREE = {lo:"1 = לא מסכים בכלל", hi:"5 = מסכים מאוד", extra:"לא יודע"};
+const SATIS = {lo:"1 = לא מרוצה בכלל", hi:"5 = מרוצה מאוד"};
+
+const S = [
+{part:"חלק א. קצת עליכם", qs:[
+ {n:1,t:"מה תפקידכם?",type:"radio",opts:["מודד / מהנדס מדידה","מתכנן כבישים / תחבורה","מתכנן מים, ביוב וניקוז","מהנדס ביצוע / מנהל פרויקט","חשב כמויות","מנהל משרד / בעל עסק"],other:true},
+ {n:2,t:"מהו סוג הארגון?",type:"radio",opts:["משרד מדידה","משרד תכנון והנדסה","חברת ביצוע / קבלן","רשות מקומית / תאגיד מים / גוף ציבורי"],other:true},
+ {n:3,t:"כמה משתמשי CivilCAD יש בארגון שלכם?",type:"radio",opts:["1","2 עד 5","6 עד 15","יותר מ-15"]},
+ {n:4,t:"כמה שנים אתם עובדים עם CivilCAD?",type:"radio",opts:["פחות משנה","1 עד 3 שנים","4 עד 10 שנים","יותר מ-10 שנים"]},
+ {n:5,t:"באילו חבילות אתם משתמשים?",hint:"ניתן לסמן יותר מאחת",type:"check",opts:["CivilCAD Standard (מדידה, משטחים ועבודות עפר)","CivilCAD Roads (תכנון כבישים)","CivilCAD Pipes (צנרת ותשתיות תת-קרקעיות)","Full Package (כל החבילות)","לא בטוח"]},
+ {n:6,t:"באיזו סביבת CAD אתם עובדים?",type:"radio",opts:["AutoCAD","ZWCAD (CivilCADz)","שתיהן"]},
+ {n:7,t:"באיזו תדירות אתם עובדים בתוכנה?",type:"radio",opts:["כמעט כל יום","כמה פעמים בשבוע","כמה פעמים בחודש","לעיתים רחוקות"]}
+]},
+{part:"חלק ב. שביעות רצון כללית", qs:[
+ {n:8,t:"באיזו מידה אתם מרוצים מ-CivilCAD בכללותה?",type:"matrix",scale:SAT5,legend:SATIS,rows:["שביעות רצון כללית מהתוכנה"]},
+ {n:9,t:"מה הסיכוי שתמליצו על CivilCAD לעמית או לחבר למקצוע?",hint:"0 = אין סיכוי, 10 = בהחלט אמליץ",type:"nps"},
+ {n:10,t:"מה הדבר החשוב ביותר שהתוכנה נותנת לכם?",type:"text"},
+ {n:11,t:"מה הדבר שהכי מפריע לכם בתוכנה?",type:"text"}
+]},
+{part:"חלק ג. יכולות התוכנה לפי תחום", qs:[
+ {n:12,t:"דרגו את מידת שביעות הרצון שלכם מכל תחום",hint:"תחום שאינכם משתמשים בו, סמנו לא רלוונטי",type:"matrix",scale:SAT5,legend:SATIS,extra:"לא רלוונטי",rows:["ניהול נקודות ועורך קואורדינטות","קליטת נתונים ממכשירי מדידה וחילוץ נתונים מ-DWG","חישובי COGO ופוליגונים","משטחים וקווי מתאר","עבודות עפר וכמויות","חלוקה לגיליונות והדפסה (Frames Maker)","תכנון כבישים","צמתים, כיכרות, גשרים, קירות תומכים","תכנון צנרת: מים, ביוב, ניקוז, תקשורת, גז","זיהוי חציות ובדיקות מרחקי בטיחות","מאגרים, סכרים ובריכות","דוחות וכתבי כמויות (Excel, הדפסה, על גבי השרטוט)","ייבוא וייצוא (LandXML, IFC, SHP)"]},
+ {n:13,t:"האם ניתן לעבוד מתחילת הפרויקט ועד התוצרים הסופיים בתוך CivilCAD בלבד?",type:"radio",opts:["כן, ברוב המקרים","לפעמים אנחנו נאלצים להשלים בתוכנה אחרת","לרוב אנחנו נאלצים להשלים בתוכנה אחרת"],
+  follow:"אם סימנתם שנאלצים להשלים בתוכנה אחרת, מה חסר? איזו תוכנה?"}
+]},
+{part:"חלק ד. איכות, יציבות וגרסאות", qs:[
+ {n:14,t:"האם אתם מרגישים מגמת שיפור באיכות ובמהירות של התוכנה בשנים האחרונות?",type:"radio",opts:["כן, שיפור ניכר","שיפור קל","אין שינוי","הרעה","לא יודע"]},
+ {n:15,t:"האם אהבתם את השינויים בגרסה האחרונה (CivilCAD 11)?",type:"radio",opts:["כן, מאוד","בעיקר כן","בעיקר לא","לא, ממש לא","עדיין לא התקנתי / לא בדקתי"],follow:"איזה שינוי הכי שימח אתכם, ואיזה הכי הפריע?"},
+ {n:16,t:"עד כמה אתם מסכימים עם הטענות הבאות?",type:"matrix",scale:SAT5,legend:AGREE,extra:"לא יודע",rows:["התקנה והפעלת הרישיון פשוטות","התוכנה עובדת מהר גם בפרויקטים גדולים","התוכנה יציבה ואינה קורסת","קל לשמור על סטנדרט אחיד במשרד (פרויקט Prototype, שכבות וקודים)","התוכנה ידידותית למשתמש ונוחה לתפעול"]}
+]},
+{part:"חלק ה. תמיכה, הדרכה ותיעוד", qs:[
+ {n:17,t:"דרגו את התמיכה בהיבטים הבאים",hint:"אם לא פניתם לתמיכה, דלגו",type:"matrix",scale:SAT5,legend:SATIS,extra:"לא רלוונטי",rows:["זמן המענה לפנייה","מקצועיות וידע של נציג התמיכה","פתרון הבעיה בפועל","יחס ושירותיות","זמן הטיפול בתקלות שדווחו"]},
+ {n:18,t:"איזה סוג הדרכה הייתם רוצים לקבל?",hint:"ניתן לסמן יותר מאחת",type:"check",opts:["סרטונים קצרים לפי נושא","וובינרים חיים","קורס מקיף (פרונטלי)","קורס מקיף (מקוון)","הדרכה במשרד שלנו","מדריכים כתובים עם דוגמאות"],other:true},
+ {n:19,t:"האם כדי לקבל שירות ותמיכה טובים יותר (זמינות, זמני מענה, הדרכות) הייתם מוכנים לשלם יותר?",type:"radio",opts:["כן, בהחלט","כן, בתנאי שהשיפור מורגש","תלוי בגובה התוספת","לא"]}
+]},
+{part:"חלק ו. BIM ודרישות מזמיני עבודה", intro:"בשנים האחרונות גופים מזמינים דורשים מסירת מידע בתקן BIM. ב-BIM מגדירים אובייקטים בעלי תכונות (כמו משטח, כביש, קו צנרת או אביזר) ולא רק צורות הנדסיות, והתכונות האלה משפיעות על התכנון, על כתב הכמויות ועל הבקרה בתלת מימד. ב-CivilCAD אובייקטים אלה כוללים משטחים, כבישים, וקווי צנרת. אביזרי צנרת מנוהלים בפורמט IFC, ומשטחים בפורמט LandXML או IFC.", qs:[
+ {n:20,t:"האם הגופים המזמינים שאתם עובדים מולם דורשים כיום עבודה או מסירה בסטנדרט BIM?",type:"radio",opts:["כן, ברוב הפרויקטים","כן, בחלק מהפרויקטים","עדיין לא, אך צפוי בעתיד הקרוב","לא ולא צפוי","לא יודע"]},
+ {n:21,t:"מי הגורמים המזמינים הדורשים BIM בפרויקטים שלכם?",hint:"ניתן לסמן יותר מאחת",type:"check",opts:["נתיבי ישראל","משרד הביטחון","משרד התחבורה / רשות מקומית","חברות תשתית ותאגידי מים","יזמים וחברות ביצוע","גורמים בינלאומיים"],other:true},
+ {n:22,t:"בתחום ה-BIM, איך אתם עובדים כיום?",type:"radio",opts:["מתכננים ב-CivilCAD ומספקים את התוצרים הנדרשים","מתכננים ב-CivilCAD ומשלימים את חלק ה-BIM בתוכנה אחרת","עברנו, או שוקלים לעבור, לתוכנה אחרת בגלל דרישות ה-BIM","עדיין לא עובדים ב-BIM"]},
+ {n:23,t:"עד כמה אתם מסכימים עם הטענות הבאות?",type:"matrix",scale:SAT5,legend:AGREE,extra:"לא יודע",rows:["דרישות ה-BIM של מזמיני העבודה מכתיבות לי באיזו תוכנה לעבוד","CivilCAD עונה על דרישות ה-BIM של המזמינים שאיתם אני עובד","אני מרגיש שיש פערים בין יכולות ה-BIM של CivilCAD לדרישות המזמינים","קל לי להעביר מידע ל-IFC ול-LandXML ולקבל ממנו","יצירת קטלוג אובייקטים וכתב כמויות מדויק מהמודל מספקת אותי","הבקרה בתלת מימד נוחה ושימושית","אני זקוק להדרכה נוספת על עבודת BIM ב-CivilCAD"]}
+]},
+{part:"חלק ז. תוכנות אחרות והכיוון קדימה", qs:[
+ {n:24,t:"באיזה תחום הייתם רוצים לראות את CivilCAD מתפתחת הכי הרבה?",hint:"בחרו עד שני תחומים",type:"check",max:2,opts:["מיפוי והכנת מפות","עבודות עפר","חלוקה לגיליונות","תכנון כבישים","תכנון מים ותשתיות","יכולות BIM"],other:true},
+ {n:25,t:"אילו יכולות ספציפיות הייתם רוצים שנוסיף?",type:"text",rows:4},
+ {n:26,t:"עד כמה אתם מסכימים עם הטענות הבאות?",type:"matrix",scale:SAT5,legend:AGREE,extra:"לא יודע",rows:["CivilCAD משתלמת לי כלכלית ביחס לערך שהיא נותנת","אני מתכוון להמשיך לעבוד עם CivilCAD גם בשנים הקרובות","אני מתכוון להרחיב את השימוש (חבילות, משתמשים) בשנה הקרובה","סיון תכנון מקשיבה למשוב של לקוחות ומתקדמת בהתאם"]}
+]},
+{part:"חלק ח. לסיום", qs:[
+ {n:27,t:"יש משהו נוסף שחשוב לכם שנדע?",type:"text",rows:4},
+ {n:28,t:"האם תסכימו שנחזור אליכם לשיחה קצרה על המשוב שלכם?",type:"radio",opts:["כן","לא"]},
+ {n:29,t:"פרטים אישיים",hint:"רשות",type:"contact",fields:["שם","חברה / משרד","טלפון או דוא״ל"]}
+]}
+];
+
+const f = document.getElementById('f');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+let h = '';
+const colName = (q) => q.n + ". " + q.t;
+
+S.forEach(sec=>{
+  h += `<div class="part">${esc(sec.part)}</div>`;
+  if(sec.intro) h += `<div class="card"><p>${esc(sec.intro)}</p></div>`;
+  sec.qs.forEach(q=>{
+    const num = q.n===29 ? '' : `<span class="n">${q.n}.</span>`;
+    h += `<div class="q" id="q${q.n}"><div class="t">${num}${esc(q.t)}${q.hint?` <span class="hint">(${esc(q.hint)})</span>`:''}</div>`;
+    const nm = 'q'+q.n;
+    if(q.type==='radio'||q.type==='check'){
+      const kind = q.type==='radio'?'radio':'checkbox';
+      q.opts.forEach((o,i)=>{ h += `<label class="opt"><input type="${kind}" name="${nm}" value="${esc(o)}"> ${esc(o)}</label>`; });
+      if(q.other) h += `<label class="opt"><input type="${kind}" name="${nm}" value="__other"> אחר: <input type="text" data-other="${nm}" aria-label="אחר"></label>`;
+      if(q.follow) h += `<div class="sub">${esc(q.follow)}</div><textarea name="${nm}_follow" rows="2"></textarea>`;
+    } else if(q.type==='text'){
+      h += `<textarea name="${nm}" rows="${q.rows||3}"></textarea>`;
+    } else if(q.type==='nps'){
+      h += `<div class="pills">`;
+      for(let i=0;i<=10;i++) h += `<label class="pill"><input type="radio" name="${nm}" value="${i}"><span>${i}</span></label>`;
+      h += `</div>`;
+    } else if(q.type==='matrix'){
+      q.rows.forEach((r,ri)=>{
+        h += `<div class="row${q.legend?' hasleg':''}"><div class="lbl">${esc(r)}</div><div class="pills">`;
+        q.scale.forEach((v,vi)=>{
+          const cap = q.legend ? (vi===0 ? q.legend.lo : (vi===q.scale.length-1 ? q.legend.hi : '')) : '';
+          h += `<label class="pill"><input type="radio" name="${nm}_${ri}" value="${v}"><span>${v}</span>${cap?`<em class="cap">${esc(cap)}</em>`:''}</label>`;
+        });
+        const ex = q.extra || (q.legend&&q.legend.extra);
+        if(ex) h += `<label class="pill extra"><input type="radio" name="${nm}_${ri}" value="${esc(ex)}"><span>${esc(ex)}</span></label>`;
+        h += `</div></div>`;
+      });
+    } else if(q.type==='contact'){
+      h += `<div class="cnt">`;
+      q.fields.forEach((fl,i)=>{ h += `<div><label for="c${i}">${esc(fl)}</label><input type="text" id="c${i}" name="c${i}" autocomplete="off"></div>`; });
+      h += `</div>`;
+    }
+    h += `</div>`;
+  });
+});
+h += `<div class="hp" aria-hidden="true"><label>אל תמלאו<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>`;
+h += `<div id="msg"></div><p><button type="submit" class="send" id="send">שליחת השאלון</button></p>`;
+f.innerHTML = h;
+
+// "other" text auto-selects its option; limit for max-select questions
+f.addEventListener('input', e=>{
+  const o = e.target.dataset && e.target.dataset.other;
+  if(o && e.target.value){
+    const box = f.querySelector(`input[name="${o}"][value="__other"]`);
+    if(box && !box.checked){ box.checked = true; box.dispatchEvent(new Event('change',{bubbles:true})); }
+  }
+});
+f.addEventListener('change', e=>{
+  const t = e.target;
+  S.forEach(sec=>sec.qs.forEach(q=>{
+    if(q.max && t.name==='q'+q.n && t.checked){
+      const on = f.querySelectorAll(`input[name="q${q.n}"]:checked`);
+      if(on.length>q.max){ t.checked=false; flash(q.n, `ניתן לבחור עד ${q.max === 2 ? 'שני' : q.max} תחומים`); }
+    }
+  }));
+  const q = t.closest && t.closest('.q'); if(q) q.classList.remove('err');
+});
+function flash(n,txt){ const m=document.getElementById('msg'); m.innerHTML=`<div class="msg bad">${txt}</div>`; setTimeout(()=>{m.innerHTML=''},2500); }
+
+function collect(){
+  const out = {};
+  S.forEach(sec=>sec.qs.forEach(q=>{
+    const nm='q'+q.n;
+    if(q.type==='radio'||q.type==='check'){
+      const vals=[...f.querySelectorAll(`input[name="${nm}"]:checked`)].map(i=>{
+        if(i.value==='__other'){ const t=f.querySelector(`input[data-other="${nm}"]`).value.trim(); return 'אחר: '+t; }
+        return i.value;
+      });
+      out[colName(q)] = vals.join('; ');
+      if(q.follow) out[colName(q)+' - פירוט'] = f.querySelector(`textarea[name="${nm}_follow"]`).value.trim();
+    } else if(q.type==='text'){
+      out[colName(q)] = f.querySelector(`textarea[name="${nm}"]`).value.trim();
+    } else if(q.type==='nps'){
+      const c=f.querySelector(`input[name="${nm}"]:checked`); out[colName(q)] = c? Number(c.value):'';
+    } else if(q.type==='matrix'){
+      q.rows.forEach((r,ri)=>{
+        const c=f.querySelector(`input[name="${nm}_${ri}"]:checked`);
+        out[q.n+". "+r] = c? (isNaN(c.value)?c.value:Number(c.value)) : '';
+      });
+    } else if(q.type==='contact'){
+      q.fields.forEach((fl,i)=>{ out['פרטים אישיים - '+fl] = f.querySelector(`#c${i}`).value.trim(); });
+    }
+  }));
+  return out;
+}
+
+f.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const m=document.getElementById('msg'); m.innerHTML='';
+  if(f.website.value) return; // honeypot
+  const data = collect();
+  const answered = Object.entries(data).filter(([k,v])=>!k.startsWith('פרטים אישיים') && v!=='').length;
+  if(answered===0){ m.innerHTML='<div class="msg bad">לא נמצאו תשובות. אנא ענו לפחות על שאלה אחת</div>'; return; }
+  const btn=document.getElementById('send'); btn.disabled=true; btn.textContent='שולח...';
+  try{
+    if(ENDPOINT){
+      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts:new Date().toISOString(),data})});
+    } else if(['localhost','127.0.0.1',''].includes(location.hostname)){
+      console.log('DEMO (no ENDPOINT set)', data);
+    } else {
+      throw new Error('ENDPOINT not set');
+    }
+    document.getElementById('app').innerHTML='<div class="card thanks"><h2>תודה רבה על שיתוף הפעולה</h2><p>צוות סיון תכנון</p></div><footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"></footer>';
+    window.scrollTo(0,0);
+  }catch(err){
+    btn.disabled=false; btn.textContent='שליחת השאלון';
+    m.innerHTML='<div class="msg bad">השליחה נכשלה. בדקו את החיבור לאינטרנט ונסו שוב. התשובות נשמרו בדף</div>';
+  }
+});
+</script>
+</body>
+</html>
