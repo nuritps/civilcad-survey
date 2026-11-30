@@ -94,8 +94,10 @@ button.send:disabled{opacity:.6;cursor:default}
 </div>
 
 <script>
-// Paste the Web App URL from Google Apps Script here (see README.md)
-const ENDPOINT = "";
+// Supabase project settings (Project Settings, API). The anon key is public by design:
+// the database only allows adding rows with it. See README.md
+const SUPABASE_URL = "https://ewunsnkdoywydoitbkek.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XUYNxkkSWZGw3DPpp9SBCg_RD1wBU3L";
 
 const SAT5 = ["1","2","3","4","5"];
 const AGREE = {lo:"1 = לא מסכים בכלל", hi:"5 = מסכים מאוד", extra:"לא יודע"};
@@ -252,12 +254,17 @@ f.addEventListener('submit', async e=>{
   if(answered===0){ m.innerHTML='<div class="msg bad">לא נמצאו תשובות. אנא ענו לפחות על שאלה אחת</div>'; return; }
   const btn=document.getElementById('send'); btn.disabled=true; btn.textContent='שולח...';
   try{
-    if(ENDPOINT){
-      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts:new Date().toISOString(),data})});
+    if(SUPABASE_URL && SUPABASE_ANON_KEY){
+      const res = await fetch(SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/survey_responses',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Prefer':'return=minimal'},
+        body:JSON.stringify({data})
+      });
+      if(!res.ok) throw new Error('HTTP '+res.status);
     } else if(['localhost','127.0.0.1',''].includes(location.hostname)){
-      console.log('DEMO (no ENDPOINT set)', data);
+      console.log('DEMO (Supabase not configured)', data);
     } else {
-      throw new Error('ENDPOINT not set');
+      throw new Error('Supabase not configured');
     }
     document.getElementById('app').innerHTML='<div class="card thanks"><h2>תודה רבה על שיתוף הפעולה</h2><p>צוות סיון תכנון</p></div><footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"></footer>';
     window.scrollTo(0,0);
