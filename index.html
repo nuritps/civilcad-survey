@@ -148,7 +148,7 @@ const S = [
 {part:"חלק ח. לסיום", qs:[
  {n:27,t:"יש משהו נוסף שחשוב לכם שנדע?",type:"text",rows:4},
  {n:28,t:"האם תסכימו שנחזור אליכם לשיחה קצרה על המשוב שלכם?",type:"radio",opts:["כן","לא"]},
- {n:29,t:"פרטים אישיים",hint:"רשות",type:"contact",fields:["שם","חברה / משרד","טלפון או דוא״ל"]}
+ {n:29,t:"פרטים אישיים",hint:"רשות",type:"contact",note:"פרטים אישיים לא נאספים אלא אם נתתם הסכמה. מה שנאסף משמש רק ליצירת קשר בנוגע למשוב שלכם, נשמר בצורה מאובטחת ולא יועבר לצד שלישי.",fields:["שם","חברה / משרד","טלפון או דוא״ל"]}
 ]}
 ];
 
@@ -187,6 +187,7 @@ S.forEach(sec=>{
         h += `</div></div>`;
       });
     } else if(q.type==='contact'){
+      if(q.note) h += `<p class="intro">${esc(q.note)}</p>`;
       h += `<div class="cnt">`;
       q.fields.forEach((fl,i)=>{ h += `<div><label for="c${i}">${esc(fl)}</label><input type="text" id="c${i}" name="c${i}" autocomplete="off"></div>`; });
       h += `</div>`;
