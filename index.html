@@ -57,7 +57,7 @@ textarea{min-height:76px;resize:vertical}
 button.send{background:var(--blue);color:#fff;border:0;border-radius:var(--r-md);transition:background var(--tr) ease-out;font:inherit;font-weight:bold;font-size:18px;padding:10px 28px;cursor:pointer}
 button.send:hover{background:var(--blue-dark)}
 button.send:focus-visible{outline:0;box-shadow:var(--focus)}
-footer.ft{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--muted);font-size:14px;margin-top:16px}
+footer.ft{display:flex;align-items:center;gap:16px;justify-content:center;color:var(--muted);font-size:16px;margin:24px 0 8px}
 footer.ft img{height:24px;width:auto}
 button.send:disabled{opacity:.6;cursor:default}
 .msg{margin:8px 0;padding:8px 12px;border-radius:8px;font-size:15px}
@@ -100,7 +100,7 @@ button.send:disabled{opacity:.6;cursor:default}
 </div>
 <div class="prog" id="prog"></div>
 <form id="f" novalidate></form>
-<footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"><span>סיון תכנון | Sivan Design</span></footer>
+<footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"><span dir="ltr">Since 1999.</span></footer>
 </div>
 
 <script>
@@ -302,7 +302,7 @@ f.addEventListener('submit', async e=>{
       throw new Error('Supabase not configured');
     }
     prog.hidden=true;
-    document.getElementById('app').innerHTML='<div class="card thanks"><h2>תודה רבה על שיתוף הפעולה</h2><p>צוות סיון תכנון</p></div><footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"></footer>';
+    document.getElementById('app').innerHTML='<div class="card thanks"><h2>תודה רבה על שיתוף הפעולה</h2><p>צוות סיון תכנון</p></div><footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"><span dir="ltr">Since 1999.</span></footer>';
     window.scrollTo(0,0);
   }catch(err){
     btn.disabled=false; btn.textContent='שליחת השאלון';
