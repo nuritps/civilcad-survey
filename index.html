@@ -64,6 +64,15 @@ button.send:disabled{opacity:.6;cursor:default}
 .msg.bad{background:#fdecea;color:var(--err);border:1px solid var(--err)}
 .thanks{text-align:center;padding:40px 16px}
 .thanks h2{color:var(--blue);font-size:26px;margin:0 0 6px}
+.prog{margin:8px 0 0}
+.prog .lab{font-size:15px;color:var(--muted);margin-bottom:4px}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--blue);width:0;transition:width var(--tr) ease-out}
+.step[hidden],#send[hidden],#next[hidden],#intro[hidden],.prog[hidden]{display:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+.btn2{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);font:inherit;font-size:18px;padding:10px 24px;cursor:pointer;transition:border-color var(--tr) ease-out}
+.btn2:hover{border-color:var(--ink)}
+.btn2:focus-visible{outline:0;box-shadow:var(--focus)}
 .hp{position:absolute;opacity:0;width:0;height:0;overflow:hidden;pointer-events:none}
 @media(max-width:560px){header.top h1{font-size:20px}header.top img{height:36px}header.top .tt{padding-inline-start:12px}.pill span{min-width:40px}}
 </style>
@@ -71,7 +80,7 @@ button.send:disabled{opacity:.6;cursor:default}
 <body>
 <header class="top"><div class="in"><img src="assets/sivan-design-logo.png" alt="Sivan Design"><div class="tt"><h1>שאלון שביעות רצון לקוחות</h1><p>CivilCAD 11 | סיון תכנון</p></div></div></header>
 <div class="wrap" id="app">
-<div class="card">
+<div class="card" id="intro">
 <h2>מטרת השאלון</h2>
 <p>סיון תכנון מפתחת את CivilCAD כבר למעלה מ-25 שנה, והתוכנה נמצאת בשימוש למעלה מ-5,000 משתמשים במשרדי מדידה, תכנון כבישים, תשתיות ומים, וחברות ביצוע. אנחנו רוצים לשמוע מכם, המשתמשים, איך התוכנה, התמיכה והשירות עובדים בפועל, ומה חסר כדי שתוכלו לעבוד טוב יותר.</p>
 <p>השאלון נועד לשלושה דברים:</p>
@@ -89,6 +98,7 @@ button.send:disabled{opacity:.6;cursor:default}
 </ul>
 <p><b>זמן מילוי משוער: כ-10 דקות.</b> אין תשובות נכונות או לא נכונות. תודה שאתם משקיעים מזמנכם.</p>
 </div>
+<div class="prog" id="prog"></div>
 <form id="f" novalidate></form>
 <footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"><span>סיון תכנון | Sivan Design</span></footer>
 </div>
@@ -157,7 +167,8 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"
 let h = '';
 const colName = (q) => q.n + ". " + q.t;
 
-S.forEach(sec=>{
+S.forEach((sec,si)=>{
+  h += `<section class="step" data-step="${si}" hidden>`;
   h += `<div class="part">${esc(sec.part)}</div>`;
   if(sec.intro) h += `<div class="card"><p>${esc(sec.intro)}</p></div>`;
   sec.qs.forEach(q=>{
@@ -194,9 +205,10 @@ S.forEach(sec=>{
     }
     h += `</div>`;
   });
+  h += `</section>`;
 });
 h += `<div class="hp" aria-hidden="true"><label>אל תמלאו<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>`;
-h += `<div id="msg"></div><p><button type="submit" class="send" id="send">שליחת השאלון</button></p>`;
+h += `<div id="msg"></div><div class="nav"><button type="button" class="btn2" id="back">חזרה</button><button type="button" class="send" id="next">המשך</button><button type="submit" class="send" id="send" hidden>שליחת השאלון</button></div>`;
 f.innerHTML = h;
 
 // "other" text auto-selects its option; limit for max-select questions
@@ -218,6 +230,27 @@ f.addEventListener('change', e=>{
   const q = t.closest && t.closest('.q'); if(q) q.classList.remove('err');
 });
 function flash(n,txt){ const m=document.getElementById('msg'); m.innerHTML=`<div class="msg bad">${txt}</div>`; setTimeout(()=>{m.innerHTML=''},2500); }
+
+let cur = 0;
+const prog = document.getElementById('prog');
+function show(i){
+  cur = i;
+  const total = S.length;
+  f.querySelectorAll('.step').forEach((el,k)=>{ el.hidden = (k!==i); });
+  document.getElementById('intro').hidden = (i!==0);
+  document.getElementById('back').style.visibility = i===0 ? 'hidden' : 'visible';
+  document.getElementById('next').hidden = (i===total-1);
+  document.getElementById('send').hidden = (i!==total-1);
+  prog.innerHTML = `<div class="lab">חלק ${i+1} מתוך ${total}</div><div class="bar"><i style="width:${Math.round((i+1)/total*100)}%"></i></div>`;
+  document.getElementById('msg').innerHTML = '';
+  window.scrollTo(0,0);
+}
+document.getElementById('next').addEventListener('click',()=>{ if(cur<S.length-1) show(cur+1); });
+document.getElementById('back').addEventListener('click',()=>{ if(cur>0) show(cur-1); });
+f.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type==='text'){ e.preventDefault(); if(cur<S.length-1) show(cur+1); }
+});
+show(0);
 
 function collect(){
   const out = {};
@@ -248,6 +281,7 @@ function collect(){
 
 f.addEventListener('submit', async e=>{
   e.preventDefault();
+  if(cur<S.length-1){ show(cur+1); return; }
   const m=document.getElementById('msg'); m.innerHTML='';
   if(f.website.value) return; // honeypot
   const data = collect();
@@ -267,6 +301,7 @@ f.addEventListener('submit', async e=>{
     } else {
       throw new Error('Supabase not configured');
     }
+    prog.hidden=true;
     document.getElementById('app').innerHTML='<div class="card thanks"><h2>תודה רבה על שיתוף הפעולה</h2><p>צוות סיון תכנון</p></div><footer class="ft"><img src="assets/sivan-design-logo.png" alt="Sivan Design"></footer>';
     window.scrollTo(0,0);
   }catch(err){
