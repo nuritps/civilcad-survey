@@ -250,10 +250,26 @@ function show(i){
   document.getElementById('msg').innerHTML = '';
   window.scrollTo(0,0);
 }
-document.getElementById('next').addEventListener('click',()=>{ if(cur<S.length-1) show(cur+1); });
+const SID = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);}));
+function hasAnswers(data){ return Object.entries(data).some(([k,v])=>!k.startsWith('פרטים אישיים') && v!==''); }
+async function save(data){
+  const res = await fetch(SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/rpc/save_progress',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+    body:JSON.stringify({p_sid:SID,p_data:data})
+  });
+  if(!res.ok) throw new Error('HTTP '+res.status);
+}
+function saveStep(){
+  if(!(SUPABASE_URL && SUPABASE_ANON_KEY) || f.website.value) return;
+  const data = collect();
+  if(hasAnswers(data)) save(data).catch(()=>{});
+}
+function next(){ if(cur<S.length-1){ saveStep(); show(cur+1); } }
+document.getElementById('next').addEventListener('click',next);
 document.getElementById('back').addEventListener('click',()=>{ if(cur>0) show(cur-1); });
 f.addEventListener('keydown',e=>{
-  if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type==='text'){ e.preventDefault(); if(cur<S.length-1) show(cur+1); }
+  if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type==='text'){ e.preventDefault(); next(); }
 });
 show(0);
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -287,7 +303,7 @@ function collect(){
 
 f.addEventListener('submit', async e=>{
   e.preventDefault();
-  if(cur<S.length-1){ show(cur+1); return; }
+  if(cur<S.length-1){ next(); return; }
   const m=document.getElementById('msg'); m.innerHTML='';
   if(f.website.value) return; // honeypot
   const data = collect();
@@ -296,12 +312,7 @@ f.addEventListener('submit', async e=>{
   const btn=document.getElementById('send'); btn.disabled=true; btn.textContent='שולח...';
   try{
     if(SUPABASE_URL && SUPABASE_ANON_KEY){
-      const res = await fetch(SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/survey_responses',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Prefer':'return=minimal'},
-        body:JSON.stringify({data})
-      });
-      if(!res.ok) throw new Error('HTTP '+res.status);
+      await save(data);
     } else if(['localhost','127.0.0.1',''].includes(location.hostname)){
       console.log('DEMO (Supabase not configured)', data);
     } else {
